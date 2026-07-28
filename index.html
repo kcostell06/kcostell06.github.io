@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     index.html  —  The STRUCTURE of the page (the skeleton)
+     =====================================================================
+     HOW HTML WORKS (quick primer):
+     - HTML = "HyperText Markup Language". It describes the CONTENT and
+       STRUCTURE of a page using "tags" like <h1>...</h1>.
+     - A tag usually comes in a pair:  <p>text</p>  (open + close).
+     - Tags can have "attributes":  <a href="...">  (href is an attribute).
+     - Elements nest inside each other, forming a tree. Indentation shows
+       that nesting so it's easy to read.
+     - The <head> holds INFO ABOUT the page (title, links to CSS/fonts).
+       The <body> holds what you actually SEE.
+     ===================================================================== -->
+<html lang="en">   <!-- lang helps screen readers & search engines -->
+
+<head>
+  <!-- charset: which characters are allowed (UTF-8 = basically all of them). -->
+  <meta charset="UTF-8" />
+
+  <!-- viewport: the single most important line for mobile. It tells phones
+       "render at real device width" so the site isn't zoomed out & tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- The text shown in the browser tab and search results. -->
+  <title>Kelly Costello — Software &amp; Data Portfolio</title>
+  <meta name="description" content="Portfolio of Kelly Costello — software engineering and data/research projects." />
+
+  <!-- Open Graph tags = the preview card shown when your link is shared
+       on LinkedIn, WhatsApp, etc. -->
+  <meta property="og:title" content="Kelly Costello — Software &amp; Data Portfolio" />
+  <meta property="og:description" content="Software engineering and data/research projects." />
+  <meta property="og:type" content="website" />
+
+  <!-- Load Google Fonts. preconnect just warms up the connection (speed). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+
+  <!-- Link OUR stylesheet. The browser reads style.css to paint the page. -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Accessibility: keyboard users can jump straight to the content. -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- =====================================================================
+       NAVBAR
+       <header> and <nav> are "semantic" tags: they describe MEANING, not
+       just looks. Screen readers and search engines understand them, which
+       is better than using a plain <div> for everything.
+       Every href="#id" is an anchor link that scrolls to the element with
+       that id further down the page.
+       ===================================================================== -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__brand">KC<span class="dot">.</span></a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <!-- <button> for real actions. aria-label describes it for screen
+             readers since the visible label is just an emoji. JS wires these up. -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+        <button id="nav-toggle" class="icon-btn nav__burger" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- <main> = the primary content of the page. There should be only one. -->
+  <main id="main">
+    <section class="hero container">
+      <div class="hero__text">
+        <p class="eyebrow">Hi, my name is</p>
+        <h1 class="hero__name">Kelly Costello</h1><br>
+        <!--<h2 class="hero__tagline">I build software and turn data into insight.</h2>-->
+        <p class="hero__desc">
+          Computer Science student at Trinity College Dublin,
+          focused on software development and data-driven research.
+          Currently seeking internship opportunitiy.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View my work</a>
+          <a href="assets/cv.pdf" class="btn btn--ghost" download>Download CV</a>
+        </div>
+
+
+        <div class="hero__socials">
+          <a href="https://github.com/kcostell06" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com/in/kelly-costello-583207383" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="mailto:kelly@costello.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+
+      <div class="hero__card">
+        <pre class="code-card"><code><span class="c-key">const</span> <span class="c-var">kelly</span> = {
+  <span class="c-prop">role</span>: <span class="c-str">"Software Developer"</span>,
+  <span class="c-prop">based</span>: <span class="c-str">"Dublin, IE"</span>,
+  <span class="c-prop">languages</span>: [<span class="c-str">"Java"</span>, <span class="c-str">"C"</span>, <span class="c-str">"Python"</span>],
+  <span class="c-prop">interests</span>: [<span class="c-str">"AI/ML"</span>, <span class="c-str">"embedded"</span>],
+  <span class="c-prop">open-to-work</span>: <span class="c-key">true</span>,
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section container" id="about">
+      <h2 class="section__title"><span class="num">01.</span> About Me</h2>
+      <div class="about">
+        <div class="about__body">
+          <p>
+            I'm a student developer passionate about building reliable software. 
+            I'm most experienced in Java, with additional coursework and personal 
+            projects spanning low-level programming in C and application development 
+            in Python.
+          </p>
+          <p>
+            I enjoy problems that sit at the intersection of engineering and research —
+            recently I've been working with the Model Context Protocol (MCP) to connect
+            large language models to real tools and data sources.
+          </p>
+          <p>A few technologies I've been working with recently:</p>
+          <ul class="about__tags">
+            <li>Java</li>
+            <li>Python</li>
+            <li>C/C++</li>
+            <li>Git</li>
+            <li>Linux</li>
+          </ul>
+        </div>
+
+        <div class="about__photo">
+          <div class="about__photo-frame">
+            <img src="assets/headshot.jpg" alt="Kelly Costello"
+                 onerror="this.style.display='none';this.parentElement.classList.add('is-empty');" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section container" id="projects">
+      <h2 class="section__title"><span class="num">02.</span> Featured Projects</h2>
+      <div class="projects" id="projects-grid">
+        <!-- Cards injected by JavaScript. See js/projects.js to edit them. -->
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section container" id="skills">
+      <h2 class="section__title"><span class="num">03.</span> Skills</h2>
+      <div class="skills">
+        <div class="skills__group">
+          <h3>Languages</h3>
+          <ul>
+            <li>Python</li><li>C</li><li>R</li><li>Java</li><li>JavaScript</li><li>HTML</li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3>Tools &amp; Platforms</h3>
+          <ul>
+            <li>Git &amp; GitHub</li><li>Linux</li><li>Docker</li><li>VS Code</li><li>Jupyter</li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3>Data &amp; Research</h3>
+          <ul>
+            <li>Statistics</li><li>Data visualisation</li><li>pandas / NumPy</li><li>ggplot2</li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3>Concepts</h3>
+          <ul>
+            <li>Data structures</li><li>Algorithms</li><li>Embedded systems</li><li>APIs / MCP</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE -->
+    <section class="section container" id="experience">
+      <h2 class="section__title"><span class="num">04.</span> Experience &amp; Education</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__date">2020 — 2024</span>
+            <h3>High School Diploma</h3>
+            <p class="timeline__org">Thayer Academy</p>
+            <p>Awards: Awards: Programming I - Teaching Assistant, High Honors </em></p>
+            <p>Took 6 Advanced Placement (AP) classes and 7 Honors classes, Editor of “Voice” student magazine, “Global Scholars Ambassador”, Peer Tutor, Varsity Tennis Captain, Women in Science Mentor, Higher Ground Tutor, President of Father Bill’s homeless shelter Club </em></p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__date">2024 — Present</span>
+            <h3>Bachelor in Computer Science</h3>
+            <p class="timeline__org">Trinity College Dublin</p>
+            <p>Courses: Data Structures &amp; Algorithms, Systems Programming,
+               Microprocessor Systems, Software Engineering Project, Computer Architecture. </em></p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__date">2026 — Present</span>
+            <h3>IT Support Specialist</h3>
+            <p class="timeline__org">Anderson Fuel</p>
+            <p> Provide technical support by diagnosing and resolving hardware 
+              and software issues for employees. Perform routine system maintenance 
+              to ensure reliable performance and minimize downtime. 
+              Conduct regular data backups and verified backup integrity 
+              to protect company information </em></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section container section--contact" id="contact">
+      <h2 class="section__title section__title--center"><span class="num">05.</span> Get In Touch</h2>
+      <p class="contact__lead">
+        I'm currently looking for an internship opportunity.
+        Whether you have a question or just want to say hi, my inbox is open.
+      </p>
+      <a href="mailto:kelly@costello.com" class="btn btn--primary btn--lg">Say Hello</a>
+    </section>
+  </main>
+
+  <!-- <footer> = closing content: credits, repeated links. -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <!-- The year in <span id="year"> is filled in automatically by main.js. -->
+      <p>Designed &amp; built by Kelly Costello · <span id="year"></span></p>
+      <div class="footer__socials">
+        <a href="https://github.com/kcostell06" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/kelly-costello-583207383/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:kelly@costello.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
