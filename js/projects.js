@@ -32,6 +32,19 @@ const projects = [
     demo: "assets/swengdemo.mp4",
   },
   {
+    icon: "📜",
+    title: "Secrets of the Book of Kells — Video Game",
+    description:
+      "A video game built for Project 15, themed around the Book of Kells.",
+    tags: ["Game Development", "Software Design", "React", "Frontend Design"],
+    repo: "",
+    demo: "",
+    links: [
+      { label: "Software Design", url: "assets/kells-software-design.mp4" },
+      { label: "User Perspective", url: "assets/kells-user-perspective.mp4" },
+    ],
+  },
+  {
     icon: "📡",
     title: "Morse Code Game — Raspberry Pi Pico",
     description:
@@ -100,6 +113,10 @@ function makeCard(p) {
   const demoLink = p.demo
     ? `<a href="${p.demo}" target="_blank" rel="noopener">Demo Video ↗</a>`
     : "";
+  // Optional extra named links: links: [{ label, url }]
+  const extraLinks = (p.links || [])
+    .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
+    .join("");
 
   // .map() transforms each tag string into a <span>, then .join("")
   // glues them into one string with nothing between them.
@@ -111,7 +128,7 @@ function makeCard(p) {
     <article class="project-card reveal">
       <div class="project-card__top">
         <span class="project-card__icon">${p.icon}</span>
-        <div class="project-card__links">${repoLink}${demoLink}</div>
+        <div class="project-card__links">${repoLink}${demoLink}${extraLinks}</div>
       </div>
       <h3>${p.title}</h3>
       <p>${p.description}</p>

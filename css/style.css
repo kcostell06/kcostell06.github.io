@@ -347,7 +347,7 @@
   font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.05em;
   padding:5px 9px; border:1px solid var(--hair-strong); color:var(--text-dim); /*boxes around bottom icons*/
 }
-.project-card:last-child{
+.project-card:last-child:nth-child(odd){ /* centre only a lone last card */
   grid-column: 1 / -1;
   max-width: 500px;
   margin: 0 auto;
